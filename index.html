@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang='ja'>
+
+<head>
+	<meta charset='UTF-8'>
+	<meta name='viewport' content='width=device-width,initial-scale=1'>
+	<link rel='icon' href='/icon.svg' type='image/svg+xml'>
+	<link rel='icon' href='/favicon.ico' sizes='any'><!-- 32×32 -->
+	<link rel='apple-touch-icon' href='/apple-touch-icon.png' sizes='180x180'>
+	<link rel='manifest' href='/manifest.json' crossorigin='use-credentials'>
+	<link rel='stylesheet' href='/css/bootstrap.min.css'>
+	<link rel='stylesheet' href='./index.css'>
+	<title>悲愴三国志Zero1_2</title>
+	<script defer type="module" src='/js/readTs.js'></script>
+</head>
+
+<body>
+	<div id='loadingPanel' class='position-absolute'>
+		<div id='loadingJapaneseText'>読み込み中..</div>
+		<div id='loadingEnglishText'>Now Loading..</div>
+		<div>長い間表示される場合は</div>
+		<div>javascriptが有効でないと思われるので有効にして下さい</div>
+		<div>解決しない場合サイト掲示板で報告をお願いします</div>
+	</div>
+	<main class='position-relative'>
+		<div id='headPanel'>
+			<div id='headPanelContent'>
+				<div class='h-100 m-1'>メッセージ</div>
+				<div id='messagePanel'></div>
+			</div>
+			<button id='initButton'>初期化</button>
+		</div>
+		<div class='m-1'></div>
+		<div id='gamePanel' class='position-relative'>
+			<div id='mapPanel' class='position-relative'>
+				<div class='w-100 h-100 position-absolute z-n1 opacity-75'>
+					<svg width='100%' height='100%' viewBox='5 -5 85 103' preserveAspectRatio='none' role="img">
+						<polygon fill='#66B' points='0,-5 0,100 100,100 100,-5'/>
+						<polygon fill='#6B6' points='0,-5 100,-5 100,39 91,40 90,39 92,27 89,26 90,22 88,19 80,22 79,21 80,16 75,17 72,20 67,21 66,26 68,30 71,30 77,28 81,30 81,31 78,33 76,36 74,40 74,43 78,56 79,66 77,75 74,82 67,88 65,89 60,90 55,90 54,91 54,94 53,94 52,91 52,90 46,90 43,93 43,95 45,100 0,100'/>
+						<polygon fill='#6B6' points='87,81 86,92 83,99 82,98 79,93 80,87 83,81 85,80'/>
+						<polygon fill='#6B6' points='51,96 55,95 56,96 54,100 50,100 49,98'/>
+						<polygon fill='#6B6' points='98,75 100,72 100,74 99,77'/>
+						<polygon fill='#AA5' points='0,-5 45,-5 50,0 50,10 45,20 30,30 20,35 5,45 0,60'/>
+						<polygon fill='#CC7' points='0,-5 15,-5 15,0 25,15 25,25 15,25 0,20'/>
+						<polygon fill='#66B' points='11,70.4 16,71 21,67 25,61 38,60 44,56 47,53 50,53 55,56 58,60 61,61 65,58 68,53 71,50 73,50 78,53 77,50 73,49 70,49 67,53 65,57 61,60 58,59 55,55 50,52 47,52 44,55 38,59 25,60 21,66 16,70 11,70'/>
+						<polygon fill='#66B' points='22,30 22.5,24 22.5,11 24.5,9.5 32,10 33,15 33,25 33.5,30.5 50,30.5 62,30 67,27 67,25 62,29 50,29.5 34.5,29.5 33.5,25 33.5,15 33,9.5 24,9 22,10.5 22,24 21.8,30'/>
+					</svg>
+				</div>
+				<div class='w-100 h-100  p-1 position-absolute'>
+					<div id='mapRoadPanel'></div>
+				</div>
+				<div class='w-100 h-100 p-1 position-absolute'>
+					<div id='mapCellPanel'></div>
+				</div>
+			</div>
+			<div class='m-1'></div>
+			<div id='logPanel'>
+				<div>ログ</div>
+				<div id='logContentPanel'>
+					<div id='logScrollPanel'></div>
+				</div>
+			</div>
+			<div id='gameExPanel' class='position-absolute'></div>
+		</div>
+		<div class='m-1'></div>
+		<details id='explainPanel'>
+			<summary class='caption'>ルール説明</summary>
+			<div>
+				<div>
+					<div>勝利条件：プレイヤー勢力領土全制覇</div>
+					<div>敗北条件：プレイヤー勢力領土全失陥</div>
+				</div>
+				<div class='m-1'></div>
+				<div>行動順：魏 → 呉 → 蜀漢 → 燕 → 士氏 → 南蛮 → 東夷 → 北匈奴 → 羌 → 氐 → 南匈奴 → 鮮卑 → 烏丸</div>
+				<div>※行動時に既に滅亡していた場合は行動実行できません</div>
+				<div class='m-1'></div>
+				<div class='flex-row align-items-start'>
+					<div>
+						<div>[国力回復時]</div>
+						<div>[行動可能時]</div>
+					</div>
+					<div class='m-1'></div>
+					<div class='align-items-start'>
+						<div>領土をクリック：行動をスキップ</div>
+						<div>隣接敵国領土をクリック：その国に侵攻</div>
+						<div>自国領土をクリック：防衛専念(大勝率+20%,惜敗率-20%)</div>
+					</div>
+				</div>
+				<div class='m-1'></div>
+				<div class='flex-row'>
+					<div class='m-1'>
+						<div class='emptyLine'></div>
+						<div>乱数(0~99) :</div>
+					</div>
+					<div class='m-1'>
+						<div>通常時</div>
+						<div>0~9</div>
+						<div>10~39</div>
+						<div>40~89</div>
+						<div>90~99</div>
+					</div>
+					<div class='m-1'>
+						<div>防衛専念時</div>
+						<div>0~9</div>
+						<div>10~19</div>
+						<div>20~69</div>
+						<div>70~99</div>
+					</div>
+					<div class='m-1'>
+						<div>攻撃側</div>
+						<div>大勝</div>
+						<div>辛勝</div>
+						<div>惜敗</div>
+						<div>大敗</div>
+					</div>
+					<div class='m-1'>
+						<div>防御側</div>
+						<div>大敗</div>
+						<div>惜敗</div>
+						<div>辛勝</div>
+						<div>大勝</div>
+					</div>
+					<div class='m-1'>
+						<div class='emptyLine'></div>
+						<div>…</div>
+						<div>…</div>
+						<div>…</div>
+						<div>…</div>
+					</div>
+					<div class='align-items-start m-1'>
+						<div class='emptyLine'></div>
+						<div>防御側陥落</div>
+						<div>防御側陥落、攻撃側次ターン国力回復(休み)</div>
+						<div>防御側撃退成功、攻撃側次ターン国力回復(休み)</div>
+						<div>防御側撃退成功、攻撃側次3ターン国力回復(休み)</div>
+					</div>
+				</div>
+			</div>
+		</details>
+		<div class='m-1'></div>
+		<div id='changeLogPanel'>
+			<details>
+				<summary class='caption'>更新履歴</summary>
+				<div id='changeLogContentPanel'>
+					<div>2023/08/13 公開</div>
+					<div>2023/12/03 レイアウト修正</div>
+					<div id='changeLogExplainPanel'>
+						<div>・スマホで閲覧した際、レイアウトが崩れていたのを対処</div>
+					</div>
+					<div>2023/12/07 レイアウト微修正</div>
+					<div>2024/08/03 ver1.0 レイアウト修正&機能拡張</div>
+					<div id='changeLogExplainPanel'>
+						<div>・レイアウトを改修した</div>
+						<div>・内部構造を整え、読み込みシステムを変更した(ただし読み込みに時間がかかるようになった)</div>
+						<div>・ページ読み込み中の表示を付けた</div>
+						<div>・ゲーム終了後にゲームコメントを投稿できるようにした</div>
+					</div>
+				</div>
+			</details>
+		</div>
+	</main>
+</body>
+
+</html>

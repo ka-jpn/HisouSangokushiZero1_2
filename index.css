@@ -1,0 +1,326 @@
+:not(text) {
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+}
+
+html {
+    container-type: inline-size;
+    min-height: 100vh;
+    background-color: #EFEE;
+    font-size: min(1.6cqw, 16px);
+}
+
+body {
+    background-color: transparent;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    font-family: 'Hiragino Maru Gothic ProN', 'Yu Gothic Medium', 'Hiragino Sans', YuGothic, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100cqw;
+    margin: 0;
+    line-height: 1.25;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100cqw;
+    max-width: 1000px;
+    line-height: 1.1;
+}
+
+div,
+label,
+button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    border: none;
+}
+
+details {
+    width: 100%;
+}
+
+.emptyLine {
+    height: 1em;
+}
+
+.caption {
+    width: 100%;
+    text-align: center;
+    background: #0004;
+    padding: 0.25em;
+}
+
+.hide {
+    display: none;
+}
+
+#explainPanel {
+    background: #FFF;
+    box-shadow: 0 0 0 0.1em inset #0004;
+    width: 100%;
+}
+
+#changeLogPanel {
+    background: #FFF;
+    box-shadow: 0 0 0 0.1em inset #0004;
+    width: 100%;
+}
+
+#changeLogContentPanel {
+    width: 100%;
+    align-items: start;
+    margin-left: 2em;
+}
+
+#changeLogExplainPanel {
+    align-items: start;
+    margin-left: 1em;
+}
+
+#headPanel {
+    justify-content: start;
+    flex-direction: row;
+    width: 100%;
+    font-size: 1.25em;
+    height: 2em;
+}
+
+#messagePanel {
+    align-items: start;
+    flex-grow: 1;
+    height: 100%;
+    padding: 1%;
+    box-shadow: 0 0 0 0.1em inset #000A;
+}
+
+#headPanelContent {
+    height: 100%;
+    flex-direction: row;
+    background: #FFFB;
+    width: 78%;
+}
+
+
+
+.idlingCellButton {
+    box-shadow: 0 0 0.5em 0.2em inset #0008;
+    color: #000;
+}
+
+.processingCellButton {
+    box-shadow: 0 0 0.5em 0.1em inset #0004;
+    color: #0008;
+}
+
+.cellNameLabel {
+    color: #0008;
+}
+
+.defenceLabel {
+    color: #E66;
+}
+
+#initButton {
+    border-radius: 0.2em;
+    box-shadow: 0 0 0 0.05em inset #000A;
+    height: 100%;
+    margin: 0.25em;
+    flex-grow: 1;
+}
+
+#gamePanel {
+    flex-direction: row;
+    width: 100%;
+    height: 33em;
+    align-items: stretch;
+}
+
+#gameExPanel {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#gameCommentSendBackPanel {
+    width: 100%;
+    height: 100%;
+    background-color: #0004;
+    pointer-events: auto;
+}
+
+#gameCommentSendPanel {
+    justify-content: stretch;
+    width: 80%;
+    height: 100%;
+    padding: 0.5em;
+    background-color: #FFFA;
+    box-shadow: 0 0 0 0.2em inset #0004;
+}
+
+#gameCommentSendTitle {
+    font-size: 1.5em;
+}
+
+#gameCommentSendLog {
+    justify-content: start;
+    align-items: start;
+    width: 100%;
+    flex-grow: 1;
+    padding: 0.5em;
+    resize: none;
+    background-color: #FFFA;
+    overflow-y: scroll;
+}
+
+.gameCommentButton {
+    width: 48%;
+    height: 4em;
+    border-radius: 0.5em;
+    box-shadow: 0 0 0 0.05em inset #000A;
+}
+
+#mapPanel {
+    box-shadow: 0 0 0 0.2em inset #0004;
+    aspect-ratio: 1.2;
+    line-height: 0;
+    flex-flow: wrap;
+}
+
+#mapRoadPanel,
+#mapCellPanel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-wrap: nowrap;
+}
+
+#logPanel {
+    height: 100%;
+    background: #FFFB;
+    flex-grow: 1;
+}
+
+#logContentPanel {
+    box-shadow: 0 0 0 0.1em inset #0008;
+    flex-grow: 1;
+    width: 100%;
+    padding: 0.12em;
+    min-height: 0;
+}
+
+#logScrollPanel {
+    width: 100%;
+    height: 100%;
+    align-items: start;
+    justify-content: start;
+    overflow-y: scroll;
+}
+
+#loadingPanel {
+    width: 100%;
+    height: 100%;
+    max-width: 1000px;
+    z-index: 1;
+    color: #FFF;
+    background-color: #CDE;
+    font-size: 2em;
+}
+
+
+#loadingJapaneseText,
+#loadingEnglishText {
+    font-weight: bold;
+    line-height: 1.5em;
+}
+
+#loadingJapaneseText {
+    font-size: 2em;
+}
+
+#loadingEnglishText {
+    font-size: 1.5em;
+}
+
+button.魏 {
+    background-color: #BBF;
+}
+
+button.呉 {
+    background-color: #FBB;
+}
+
+button.蜀漢 {
+    background-color: #BFB;
+}
+
+button.燕 {
+    background-color: #FBF;
+}
+
+button.士氏 {
+    background-color: #BFF;
+}
+
+button.南蛮 {
+    background-color: #CD7;
+}
+
+button.東夷 {
+    background-color: #AE8;
+}
+
+button.北匈奴 {
+    background-color: #DC7;
+}
+
+button.羌 {
+    background-color: #BB7;
+}
+
+button.氐 {
+    background-color: #EC6;
+}
+
+button.南匈奴 {
+    background-color: #CD9;
+}
+
+button.鮮卑 {
+    background-color: #AD9;
+}
+
+button.烏丸 {
+    background-color: #CE6;
+}
+
+.cellButton {
+    border-radius: 1em;
+}
+
+.countryNameLabel {
+    line-height: 1.5em;
+    font-size: 2em;
+}
+
+.countryNameLabel.北匈奴, .countryNameLabel.南匈奴 {
+    transform: scale(0.85, 1);
+    text-wrap: nowrap;
+}
+
+.road {
+    height: 4%;
+    background: #3428;
+    margin: -2% 0;
+}
